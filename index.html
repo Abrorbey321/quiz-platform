@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuizMaster — Online Test Platformasi</title>
+  <meta name="description" content="JavaScript, HTML/CSS va Umumiy Bilim bo'yicha onlayn test platformasi" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+
+  <div id="page-home" class="page active">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="container">
+      <header class="home-header">
+        <div class="logo">
+          <div class="logo-icon">🏆</div>
+          <span class="logo-text">QuizMaster</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle-home" aria-label="Mavzuni almashtirish">🌙</button>
+      </header>
+
+      <div id="last-result-banner" class="last-result hidden">
+        <div class="last-result-info">
+          <p class="last-result-label">Oxirgi natijangiz</p>
+          <h3 id="last-result-category"></h3>
+          <div class="last-result-stats">
+            <span id="last-result-score-text"></span>
+            <span id="last-result-time-text"></span>
+          </div>
+        </div>
+        <div class="last-result-circle">
+          <span id="last-result-percent"></span>
+        </div>
+      </div>
+
+      <div class="home-intro">
+        <h2>Nimani o'rganmoqchisiz?</h2>
+        <p>O'zingizga qiziq bo'lgan yo'nalishni tanlang va bilimlaringizni sinab ko'ring. Har bir test 10 ta savoldan
+          iborat.</p>
+      </div>
+
+      <div class="categories-grid" id="categories-grid"></div>
+    </div>
+  </div>
+
+  <div id="page-quiz" class="page">
+    <header class="quiz-header">
+      <div class="quiz-header-left">
+        <button class="btn-icon" id="btn-exit-quiz" aria-label="Chiqish">✕</button>
+        <div class="divider-v"></div>
+        <span class="quiz-category-name" id="quiz-category-name"></span>
+      </div>
+      <button class="theme-toggle" id="theme-toggle-quiz" aria-label="Mavzuni almashtirish">🌙</button>
+    </header>
+
+    <main class="quiz-main">
+      <div class="quiz-content">
+        <div class="progress-row">
+          <div class="progress-info">
+            <span class="progress-label" id="progress-label">Savol 1 / 10</span>
+            <div class="progress-bar-track">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+            </div>
+          </div>
+          <div class="timer-wrap">
+            <svg class="timer-svg" viewBox="0 0 48 48">
+              <circle class="timer-bg" cx="24" cy="24" r="20" />
+              <circle class="timer-ring" id="timer-ring" cx="24" cy="24" r="20" stroke-dasharray="125.66"
+                stroke-dashoffset="0" />
+            </svg>
+            <span class="timer-text" id="timer-text">30</span>
+          </div>
+        </div>
+
+        <div class="question-card" id="question-card">
+          <h3 class="question-text" id="question-text"></h3>
+          <div class="options-list" id="options-list"></div>
+
+          <div class="timeout-warning hidden" id="timeout-warning">
+            ⏰ Vaqt tugadi!
+          </div>
+        </div>
+
+        <!-- Score tracker -->
+        <div class="score-tracker">
+          Joriy ball: <strong id="current-score">0</strong>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="page-result" class="page">
+    <header class="result-header">
+      <button class="theme-toggle" id="theme-toggle-result" aria-label="Mavzuni almashtirish">🌙</button>
+    </header>
+
+    <main class="result-main">
+      <div class="result-bg-blob"></div>
+      <div class="result-card">
+
+        <div class="result-icon-wrap">
+          <span class="result-icon" id="result-icon">🏆</span>
+        </div>
+
+        <h2 class="result-title" id="result-title">Natija</h2>
+        <p class="result-message" id="result-message"></p>
+
+        <div class="score-circle-wrap">
+          <svg class="score-circle-svg" viewBox="0 0 140 140">
+            <circle class="score-circle-bg" cx="70" cy="70" r="60" />
+            <circle class="score-circle-fill" id="score-circle-fill" cx="70" cy="70" r="60" stroke-dasharray="376.99"
+              stroke-dashoffset="376.99" />
+          </svg>
+          <span class="score-percent" id="score-percent">0%</span>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card stat-success">
+            <span class="stat-icon">✅</span>
+            <span class="stat-value" id="stat-correct">0</span>
+            <span class="stat-label">To'g'ri javob</span>
+          </div>
+          <div class="stat-card stat-danger">
+            <span class="stat-icon">❌</span>
+            <span class="stat-value" id="stat-wrong">0</span>
+            <span class="stat-label">Xato javob</span>
+          </div>
+          <div class="stat-card stat-primary">
+            <span class="stat-icon">🎯</span>
+            <span class="stat-value" id="stat-total">0</span>
+            <span class="stat-label">Umumiy savollar</span>
+          </div>
+          <div class="stat-card stat-secondary">
+            <span class="stat-icon">⏱️</span>
+            <span class="stat-value" id="stat-time">0:00</span>
+            <span class="stat-label">Ketgan vaqt</span>
+          </div>
+        </div>
+
+        <div class="result-buttons">
+          <button class="btn btn-primary" id="btn-restart">🔄 Qayta boshlash</button>
+          <button class="btn btn-outline" id="btn-home">⊞ Boshqa kategoriya</button>
+        </div>
+
+        <button class="btn-share" id="btn-share">
+          <span id="share-icon">📤</span>
+          <span id="share-label">Natijani ulashish</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
